@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h2>Reports</h2>
+<div class="row gy-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Billing Export</h5>
+                <p class="card-text">Download the current outstanding billing report as a CSV file for Excel analysis.</p>
+                <a asp-action="BillingCsv" class="btn btn-primary">Export Billing CSV</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Patient Summary</h5>
+                <p class="card-text">Download patient appointment and balance summaries in CSV format.</p>
+                <a asp-action="PatientSummary" class="btn btn-primary">Export Patient Summary</a>
+            </div>
+        </div>
+    </div>
+</div>

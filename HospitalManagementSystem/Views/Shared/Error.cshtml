@@ -1,0 +1,12 @@
+@model HospitalManagementSystem.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">An error occurred</h1>
+<p>Request ID: <strong>@Model.RequestId</strong></p>
+@if (Model.ShowRequestId)
+{
+    <p>Use this identifier when reporting the issue to support.</p>
+}

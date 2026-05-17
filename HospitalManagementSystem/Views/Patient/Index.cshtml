@@ -1,0 +1,44 @@
+@model IEnumerable<HospitalManagementSystem.Models.Patient>
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Patients</h2>
+    <a class="btn btn-primary" asp-action="Create">New Patient</a>
+</div>
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="text" name="query" value="@ViewBag.Query" class="form-control" placeholder="Search patients..." />
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-outline-secondary w-100">Search</button>
+    </div>
+</form>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Blood Group</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.Name</td>
+                <td>@patient.Email</td>
+                <td>@patient.Phone</td>
+                <td>@patient.BloodGroup</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-primary">View</a>
+                    <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@patient.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,40 @@
+@model IEnumerable<HospitalManagementSystem.Models.Billing>
+
+@{
+    ViewData["Title"] = "Billing";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Billing</h2>
+    <a class="btn btn-primary" asp-action="Create">New Invoice</a>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Invoice</th>
+            <th>Patient</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var billing in Model)
+        {
+            <tr>
+                <td>@billing.InvoiceNumber</td>
+                <td>@billing.Patient?.Name</td>
+                <td>@billing.Amount.ToString("C")</td>
+                <td>@(billing.Paid ? "Paid" : "Pending")</td>
+                <td>@billing.DueDate.ToShortDateString()</td>
+                <td>
+                    @if (!billing.Paid)
+                    {
+                        <a asp-action="Pay" asp-route-id="@billing.Id" class="btn btn-sm btn-success">Mark Paid</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

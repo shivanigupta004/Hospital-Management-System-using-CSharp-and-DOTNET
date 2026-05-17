@@ -1,0 +1,44 @@
+@model IEnumerable<HospitalManagementSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Appointments</h2>
+    <a class="btn btn-primary" asp-action="Create">Book Appointment</a>
+</div>
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="text" name="query" value="@ViewBag.Query" class="form-control" placeholder="Search appointments..." />
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-outline-secondary w-100">Search</button>
+    </div>
+</form>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.Patient?.Name</td>
+                <td>@appointment.Doctor?.Name</td>
+                <td>@appointment.AppointmentDate.ToLocalTime():g</td>
+                <td>@appointment.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Cancel" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-danger">Cancel</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
